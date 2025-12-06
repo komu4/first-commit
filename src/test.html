@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WakaPadi – Find Spots, Dates & Events Near You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="./output.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net" />
+  <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#171717',
+            lavender: '#EEE7FF',
+            mint: '#C9F3E3',
+            warm: '#FFF8F0',
+            accent: '#5A48E8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 18px 45px rgba(15, 23, 42, 0.10)',
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-warm font-sans text-ink">
+
+  <!-- Page wrapper -->
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top gradient background -->
+    <div class="absolute inset-x-0 -top-40 h-80 pointer-events-none">
+      <div class="mx-auto max-w-6xl h-full bg-gradient-to-r from-lavender via-mint to-warm opacity-80 blur-3xl rounded-[48px]"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 border-b border-white/40 backdrop-blur bg-white/70">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2">
+          <div class="h-8 w-8 rounded-2xl bg-ink flex items-center justify-center text-xs font-semibold text-white">
+            WP
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="font-semibold text-sm md:text-base tracking-tight">WakaPadi</span>
+            <span class="text-[11px] text-slate-500">by Outin</span>
+          </div>
+        </a>
+
+        <!-- Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#discover" class="text-slate-700 hover:text-ink">Discover</a>
+          <a href="#events" class="text-slate-700 hover:text-ink">Events</a>
+          <a href="#date-ideas" class="text-slate-700 hover:text-ink">Date ideas</a>
+          <a href="#hosts" class="text-slate-700 hover:text-ink">For hosts</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <button class="hidden sm:inline-flex text-xs md:text-sm px-3 py-1.5 rounded-full border border-slate-200 bg-white/70 hover:bg-white text-slate-800">
+            Log in
+          </button>
+          <button class="text-xs md:text-sm px-3.5 py-1.5 rounded-full bg-ink text-white hover:bg-black shadow-soft">
+            Get started
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="relative z-10 flex-1">
+      <div class="max-w-6xl mx-auto px-4 py-8 md:py-10 space-y-12 md:space-y-16">
+
+        <!-- Hero -->
+        <section class="grid md:grid-cols-[1.1fr,0.9fr] gap-8 md:gap-12 items-center">
+          <!-- Left: Text + search -->
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 text-[11px] px-2.5 py-1 rounded-full bg-white/80 border border-white shadow-sm">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              <span class="font-medium tracking-tight text-slate-800">
+                Tonight in Lagos: 23 events · 41 spots open for dates
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-ink">
+                Find the perfect spot for your next waka, date or link-up.
+              </h1>
+              <p class="text-sm md:text-base text-slate-600 max-w-xl">
+                Discover restaurants, rooftops, concerts and hidden gems around you.
+                Filter by area, vibe and budget – WakaPadi handles the stress, you just show up.
+              </p>
+            </div>
+
+<!-- WakaPadi Planner -->
+<div class="bg-white/85 backdrop-blur-xl border border-white/70 rounded-3xl shadow-soft p-4 md:p-5 space-y-4 md:space-y-5">
+
+  <!-- Top row: mode toggles -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+      <span class="h-6 w-6 rounded-full bg-slate-900 text-white text-[10px] flex items-center justify-center">WP</span>
+      <span>Tell WakaPadi what you’re in the mood for.</span>
+    </div>
+
+    <div class="flex items-center gap-1.5 bg-slate-50 rounded-full p-1">
+      <button
+        type="button"
+        class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-white shadow-sm text-slate-900"
+      >
+        Spots
+      </button>
+      <button
+        type="button"
+        class="px-3 py-1.5 rounded-full text-[11px] text-slate-500 hover:text-slate-900 hover:bg-white/70"
+      >
+        Events
+      </button>
+      <button
+        type="button"
+        class="px-3 py-1.5 rounded-full text-[11px] text-slate-500 hover:text-slate-900 hover:bg-white/70"
+      >
+        Date plans
+      </button>
+    </div>
+  </div>
+
+  <form class="space-y-4">
+
+    <!-- Sentence builder -->
+    <div class="space-y-2">
+      <label class="text-[11px] font-medium text-slate-600">
+        Build your waka in one line
+      </label>
+
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 md:px-4 md:py-3 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-700">
+          <span>I want to</span>
+
+          <!-- Activity -->
+          <select
+            name="activity"
+            class="bg-white rounded-full px-3 py-1 border border-slate-200 text-xs text-slate-800 focus:outline-none"
+          >
+            <option value="eat">eat</option>
+            <option value="drink">grab drinks</option>
+            <option value="dance">dance</option>
+            <option value="chill">just chill</option>
+            <option value="explore">explore somewhere new</option>
+          </select>
+
+          <span>in</span>
+
+          <!-- Area -->
+          <input
+            type="text"
+            name="area"
+            placeholder="Lekki / VI / Yaba..."
+            class="bg-white rounded-full px-3 py-1 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none min-w-[130px]"
+          />
+
+          <span>with</span>
+
+          <!-- Who -->
+          <select
+            name="who"
+            class="bg-white rounded-full px-3 py-1 border border-slate-200 text-xs text-slate-800 focus:outline-none"
+          >
+            <option value="date">a date</option>
+            <option value="friends">friends</option>
+            <option value="solo">just me</option>
+            <option value="family">family</option>
+          </select>
+
+          <span>on a</span>
+
+          <!-- Budget tag style -->
+          <div class="inline-flex rounded-full bg-slate-900 text-white text-[10px]">
+            <button type="button" class="px-2 py-1 border-r border-white/20">₦</button>
+            <button type="button" class="px-2 py-1 border-r border-white/20 bg-white/10">₦₦</button>
+            <button type="button" class="px-2 py-1">₦₦₦</button>
+          </div>
+        </div>
+
+        <p class="text-[10px] text-slate-400">
+          You can type freely too, we’ll still understand.
+        </p>
+
+        <!-- Free text override -->
+        <textarea
+          name="free_query"
+          rows="2"
+          placeholder="E.g. Chill rooftop with good music in Lekki for two people, budget around ₦30k..."
+          class="w-full mt-1 bg-white/80 rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none resize-none"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Date + Time + Extra filters -->
+    <div class="grid md:grid-cols-[1.1fr,0.9fr] gap-3 md:gap-4">
+      <!-- When -->
+      <div class="space-y-2">
+        <label class="text-[11px] font-medium text-slate-600">
+          When are you stepping out?
+        </label>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            class="px-3 py-1.5 rounded-full bg-slate-900 text-white text-[11px]"
+          >
+            Tonight
+          </button>
+          <button
+            type="button"
+            class="px-3 py-1.5 rounded-full bg-slate-100 text-[11px] text-slate-700 hover:bg-slate-200"
+          >
+            Tomorrow
+          </button>
+          <button
+            type="button"
+            class="px-3 py-1.5 rounded-full bg-slate-100 text-[11px] text-slate-700 hover:bg-slate-200"
+          >
+            This weekend
+          </button>
+          <div class="flex items-center gap-2 text-[11px] text-slate-500">
+            <input
+              type="date"
+              name="date"
+              class="text-[11px] rounded-full border border-slate-200 bg-white px-3 py-1.5 focus:outline-none"
+            />
+            <input
+              type="time"
+              name="time"
+              class="text-[11px] rounded-full border border-slate-200 bg-white px-3 py-1.5 focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety / vibe tags -->
+      <div class="space-y-2">
+        <label class="text-[11px] font-medium text-slate-600">
+          Anything that’s a must-have?
+        </label>
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <button type="button" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Safe & secure
+          </button>
+          <button type="button" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Quiet & low-key
+          </button>
+          <button type="button" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Live music
+          </button>
+          <button type="button" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Instagrammable
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action row -->
+    <div class="flex flex-col md:flex-row md:items-center gap-3 pt-1">
+      <button
+        type="submit"
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-ink text-white text-sm font-medium hover:bg-black shadow-md w-full md:w-auto"
+      >
+        <span>Show me options</span>
+        <span class="text-xs">→</span>
+      </button>
+
+      <div class="flex flex-wrap gap-2 text-[11px] text-slate-500">
+        <span class="uppercase tracking-wide text-slate-400 mr-1">Quick picks:</span>
+        <button type="button" class="px-3 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100">
+          First date, ₦₦, Lekki
+        </button>
+        <button type="button" class="px-3 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100">
+          Birthday outing in VI
+        </button>
+        <button type="button" class="px-3 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100">
+          Solo reset in Yaba
+        </button>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+
+
+            <!-- Mini stats -->
+            <div class="flex flex-wrap gap-6 pt-1">
+              <div class="space-y-0.5">
+                <p class="text-sm font-semibold text-ink">2,300+ spots</p>
+                <p class="text-[11px] text-slate-500">Restaurants, lounges & rooftops</p>
+              </div>
+              <div class="space-y-0.5">
+                <p class="text-sm font-semibold text-ink">400+ events</p>
+                <p class="text-[11px] text-slate-500">Concerts, parties, pop-ups</p>
+              </div>
+              <div class="space-y-0.5">
+                <p class="text-sm font-semibold text-ink">City-first for Naija</p>
+                <p class="text-[11px] text-slate-500">Built for Lagos & beyond</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Preview cards -->
+          <div class="relative">
+            <div class="absolute -top-6 -right-3 h-20 w-20 rounded-3xl bg-mint/60 blur-xl"></div>
+            <div class="absolute bottom-4 -left-6 h-24 w-24 rounded-[32px] bg-lavender/70 blur-xl"></div>
+
+            <div class="relative mx-auto max-w-sm space-y-4">
+              <!-- Big card -->
+              <div class="rounded-3xl bg-white/95 backdrop-blur border border-white shadow-soft overflow-hidden">
+                <div class="h-40 bg-gradient-to-tr from-ink via-ink to-slate-700 flex items-end justify-start p-4">
+                  <div class="space-y-1 text-white">
+                    <p class="text-[11px] uppercase tracking-[0.14em] text-white/70">Tonight</p>
+                    <h3 class="text-lg font-semibold">Rooftop cocktails in Lekki</h3>
+                    <p class="text-[11px] text-white/80">Good music · City view · ₦₦</p>
+                  </div>
+                </div>
+                <div class="p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="text-[11px] text-slate-600">
+                      <p>Fri · 8:00pm – Late</p>
+                      <p class="text-slate-400">Lekki Phase 1 · Lagos</p>
+                    </div>
+                    <span class="inline-flex items-center px-2 py-1 rounded-full bg-slate-900 text-[10px] font-medium text-white">
+                      Good for dates
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2 pt-1">
+                    <div class="flex -space-x-2">
+                      <span class="h-6 w-6 rounded-full bg-lavender border border-white text-[10px] flex items-center justify-center">A</span>
+                      <span class="h-6 w-6 rounded-full bg-mint border border-white text-[10px] flex items-center justify-center">B</span>
+                      <span class="h-6 w-6 rounded-full bg-slate-900 border border-white text-[10px] flex items-center justify-center text-white">+3</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500">5 WakaPadi users going</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Small stacked cards -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-white/90 border border-white shadow-soft p-3 space-y-2">
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-slate-400">Date idea</p>
+                  <p class="text-sm font-semibold">Picnic at Freedom Park</p>
+                  <p class="text-[11px] text-slate-500">Quiet · ₦₦</p>
+                </div>
+                <div class="rounded-2xl bg-ink text-white shadow-soft p-3 space-y-2">
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-white/50">Event</p>
+                  <p class="text-sm font-semibold">Alté night in VI</p>
+                  <p class="text-[11px] text-white/70">Sat · From ₦7,000</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pick your vibe -->
+        <section id="discover" class="space-y-4 md:space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg md:text-xl font-semibold tracking-tight text-ink">Pick your vibe</h2>
+              <p class="text-xs md:text-sm text-slate-500">Tell WakaPadi how you feel, we’ll suggest the spots.</p>
+            </div>
+            <button class="hidden sm:inline-flex text-[11px] px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700">
+              See all vibes
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <button class="group flex flex-col items-start justify-between rounded-2xl bg-white/90 border border-white px-3.5 py-3 text-left hover:-translate-y-[2px] hover:shadow-soft transition">
+              <span class="text-lg mb-1">💜</span>
+              <div>
+                <p class="text-xs font-semibold text-ink">Soft date night</p>
+                <p class="text-[11px] text-slate-500">Rooftops, candlelight, wine.</p>
+              </div>
+            </button>
+
+            <button class="group flex flex-col items-start justify-between rounded-2xl bg-white/90 border border-white px-3.5 py-3 text-left hover:-translate-y-[2px] hover:shadow-soft transition">
+              <span class="text-lg mb-1">🎶</span>
+              <div>
+                <p class="text-xs font-semibold text-ink">Live music</p>
+                <p class="text-[11px] text-slate-500">Bands, open mics, jazz.</p>
+              </div>
+            </button>
+
+            <button class="group flex flex-col items-start justify-between rounded-2xl bg-white/90 border border-white px-3.5 py-3 text-left hover:-translate-y-[2px] hover:shadow-soft transition">
+              <span class="text-lg mb-1">🔥</span>
+              <div>
+                <p class="text-xs font-semibold text-ink">Party & clubs</p>
+                <p class="text-[11px] text-slate-500">Nightlife, DJs, dance.</p>
+              </div>
+            </button>
+
+            <button class="group flex flex-col items-start justify-between rounded-2xl bg-white/90 border border-white px-3.5 py-3 text-left hover:-translate-y-[2px] hover:shadow-soft transition">
+              <span class="text-lg mb-1">☕</span>
+              <div>
+                <p class="text-xs font-semibold text-ink">Coffee & brunch</p>
+                <p class="text-[11px] text-slate-500">Cafés, work spots.</p>
+              </div>
+            </button>
+
+            <button class="group flex flex-col items-start justify-between rounded-2xl bg-white/90 border border-white px-3.5 py-3 text-left hover:-translate-y-[2px] hover:shadow-soft transition">
+              <span class="text-lg mb-1">🌳</span>
+              <div>
+                <p class="text-xs font-semibold text-ink">Outdoor chill</p>
+                <p class="text-[11px] text-slate-500">Parks, beaches, views.</p>
+              </div>
+            </button>
+
+            <button class="group flex flex-col items-start justify-between rounded-2xl bg-white/90 border border-white px-3.5 py-3 text-left hover:-translate-y-[2px] hover:shadow-soft transition">
+              <span class="text-lg mb-1">🎭</span>
+              <div>
+                <p class="text-xs font-semibold text-ink">Culture & art</p>
+                <p class="text-[11px] text-slate-500">Galleries, theatre.</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Upcoming events -->
+        <section id="events" class="space-y-4 md:space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg md:text-xl font-semibold tracking-tight text-ink">This weekend’s highlights</h2>
+              <p class="text-xs md:text-sm text-slate-500">Curated for Lagos. Coming soon to more cities.</p>
+            </div>
+            <button class="hidden sm:inline-flex text-[11px] px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700">
+              View all events
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <!-- Event 1 -->
+            <article class="rounded-2xl bg-white/90 border border-white shadow-soft overflow-hidden flex flex-col">
+              <div class="h-32 bg-gradient-to-tr from-ink via-slate-900 to-slate-700 flex items-end p-3">
+                <div class="space-y-0.5 text-white">
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-white/60">Friday · VI</p>
+                  <h3 class="text-sm font-semibold">Alté block party</h3>
+                  <p class="text-[11px] text-white/80">From ₦10,000 · 10pm</p>
+                </div>
+              </div>
+              <div class="p-3.5 flex-1 flex flex-col justify-between">
+                <p class="text-[11px] text-slate-600 mb-2">
+                  Rooftop party with DJs, cocktails and city views. Perfect for squad link-up.
+                </p>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>15 WakaPadi users interested</span>
+                  <button class="px-2.5 py-1 rounded-full bg-slate-900 text-[10px] text-white">Save</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event 2 -->
+            <article class="rounded-2xl bg-white/90 border border-white shadow-soft overflow-hidden flex flex-col">
+              <div class="h-32 bg-gradient-to-tr from-lavender via-mint to-warm flex items-end p-3">
+                <div class="space-y-0.5 text-ink">
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-slate-700/70">Saturday · Lekki</p>
+                  <h3 class="text-sm font-semibold">Brunch & paint</h3>
+                  <p class="text-[11px] text-slate-700/80">From ₦15,000 · 2pm</p>
+                </div>
+              </div>
+              <div class="p-3.5 flex-1 flex flex-col justify-between">
+                <p class="text-[11px] text-slate-600 mb-2">
+                  Cute brunch, sip-and-paint, good playlist. Ideal for soft, low-pressure dates.
+                </p>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Spots filling up</span>
+                  <button class="px-2.5 py-1 rounded-full bg-slate-900 text-[10px] text-white">Get tickets</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event 3 -->
+            <article class="rounded-2xl bg-white/90 border border-white shadow-soft overflow-hidden flex flex-col">
+              <div class="h-32 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 flex items-end p-3">
+                <div class="space-y-0.5 text-white">
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-white/60">Sunday · Yaba</p>
+                  <h3 class="text-sm font-semibold">Open mic & poetry</h3>
+                  <p class="text-[11px] text-white/80">Free entry · 6pm</p>
+                </div>
+              </div>
+              <div class="p-3.5 flex-1 flex flex-col justify-between">
+                <p class="text-[11px] text-slate-600 mb-2">
+                  Intimate space for spoken word, acoustic sets and chill conversations.
+                </p>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Good for introverts</span>
+                  <button class="px-2.5 py-1 rounded-full bg-slate-900 text-[10px] text-white">Add to waka</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Date ideas & hidden gems -->
+        <section id="date-ideas" class="grid lg:grid-cols-[1.1fr,0.9fr] gap-6 md:gap-10 items-start">
+          <!-- Date ideas -->
+          <div class="space-y-4 md:space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-semibold tracking-tight text-ink">Smart date ideas that actually fit your budget</h2>
+              <p class="text-xs md:text-sm text-slate-500 max-w-md">
+                Answer a few questions about your mood, budget and area.
+                WakaPadi suggests multiple date plans – full with spots, timing and estimated spend.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white/90 border border-white shadow-soft p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="space-y-0.5">
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-slate-400">Example plan</p>
+                  <h3 class="text-sm font-semibold text-ink">Soft Sunday in Lekki · ₦₦</h3>
+                </div>
+                <span class="inline-flex px-2.5 py-1 rounded-full bg-slate-900 text-[10px] text-white">
+                  For 2 people
+                </span>
+              </div>
+
+              <ol class="space-y-2 text-[11px] text-slate-600">
+                <li><span class="font-semibold text-slate-800">1.</span> Brunch at a cozy café in Lekki Phase 1 (₦8k–₦12k each).</li>
+                <li><span class="font-semibold text-slate-800">2.</span> Short walk to a waterfront spot for sunset pictures.</li>
+                <li><span class="font-semibold text-slate-800">3.</span> Dessert stop at a nearby spot with good music.</li>
+              </ol>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <p class="text-[11px] text-slate-500">
+                  Est. budget: <span class="font-semibold text-slate-800">₦25k – ₦35k</span> total
+                </p>
+                <button class="text-[11px] px-3 py-1.5 rounded-full bg-ink text-white hover:bg-black">
+                  Generate my own plan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hidden gems -->
+          <div class="space-y-4 md:space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-semibold tracking-tight text-ink">Hidden gems you probably haven’t seen on TikTok yet</h2>
+              <p class="text-xs md:text-sm text-slate-500">
+                Community picks from people actually living in your city.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <article class="rounded-2xl bg-white/90 border border-white shadow-soft p-3.5 flex items-start gap-3">
+                <div class="h-12 w-12 rounded-xl bg-slate-900"></div>
+                <div class="flex-1">
+                  <h3 class="text-sm font-semibold text-ink">Tiny rooftop bar with Lagos sunset</h3>
+                  <p class="text-[11px] text-slate-500">Lekki · Chill · ₦₦</p>
+                  <p class="text-[11px] text-slate-600 mt-1">
+                    Small space, good cocktails, soft playlist. Better for 2–4 people.
+                  </p>
+                </div>
+              </article>
+
+              <article class="rounded-2xl bg-white/90 border border-white shadow-soft p-3.5 flex items-start gap-3">
+                <div class="h-12 w-12 rounded-xl bg-lavender"></div>
+                <div class="flex-1">
+                  <h3 class="text-sm font-semibold text-ink">Board game café for chill hangs</h3>
+                  <p class="text-[11px] text-slate-500">Yaba · Indoor · ₦</p>
+                  <p class="text-[11px] text-slate-600 mt-1">
+                    Affordable drinks, games, sockets and Wi-Fi. Perfect for low-key dates.
+                  </p>
+                </div>
+              </article>
+
+              <article class="rounded-2xl bg-white/90 border border-white shadow-soft p-3.5 flex items-start gap-3">
+                <div class="h-12 w-12 rounded-xl bg-mint"></div>
+                <div class="flex-1">
+                  <h3 class="text-sm font-semibold text-ink">Art studio that runs late workshops</h3>
+                  <p class="text-[11px] text-slate-500">VI · Artsy · ₦₦₦</p>
+                  <p class="text-[11px] text-slate-600 mt-1">
+                    Hands-on sessions, wine and small bites. Great for anniversary dates.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- For hosts / partners -->
+        <section id="hosts" class="rounded-3xl bg-ink text-white px-4 py-6 md:px-6 md:py-7 flex flex-col md:flex-row gap-6 items-start md:items-center">
+          <div class="flex-1 space-y-2.5">
+            <h2 class="text-lg md:text-xl font-semibold tracking-tight">Own a spot or host events? Put it in front of the right people.</h2>
+            <p class="text-xs md:text-sm text-white/80 max-w-xl">
+              List your restaurant, lounge or event in minutes. Manage tickets, track RSVPs and talk directly to an audience
+              that already wants to go out in your city.
+            </p>
+            <ul class="grid sm:grid-cols-3 gap-2 mt-3 text-[11px]">
+              <li class="flex items-center gap-1.5">
+                <span class="text-xs">📈</span>
+                <span>Targeted, city-first visibility</span>
+              </li>
+              <li class="flex items-center gap-1.5">
+                <span class="text-xs">🎫</span>
+                <span>Built-in tickets & RSVPs</span>
+              </li>
+              <li class="flex items-center gap-1.5">
+                <span class="text-xs">💬</span>
+                <span>Talk to real guests</span>
+              </li>
+            </ul>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 md:gap-3">
+            <button class="px-4 py-2.5 rounded-xl bg-white text-ink text-sm font-medium hover:bg-slate-100">
+              List my place
+            </button>
+            <button class="px-4 py-2.5 rounded-xl border border-white/40 text-sm text-white/90 hover:bg-white/5">
+              Host an event
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-slate-200/60 bg-white/80 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-xs text-slate-600">© <span id="year"></span> WakaPadi by Outin.</p>
+          <p class="text-[11px] text-slate-400">
+            Built for Lagos first. Rolling out to more Nigerian cities soon.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 text-[11px] text-slate-500">
+          <a href="#" class="hover:text-ink">About</a>
+          <a href="#" class="hover:text-ink">For venues</a>
+          <a href="#" class="hover:text-ink">For event organizers</a>
+          <a href="#" class="hover:text-ink">Terms</a>
+          <a href="#" class="hover:text-ink">Privacy</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple year helper
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

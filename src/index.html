@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Outin – Discover</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.bunny.net" />
+  <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+ <link href="./output.css" rel="stylesheet">
+ <link rel="stylesheet" href="custom.css">
+
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="border-b border-[rgba(26,26,26,0.06)] bg-[rgba(250,250,250,0.9)] backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-2 md:py-3">
+      <!-- Top row: logo + desktop search + desktop nav + mobile toggle -->
+      <div class="flex items-center justify-between gap-3">
+        <!-- Left: Logo + location -->
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center gap-2 shrink-0">
+            <div
+              class="h-9 w-9 rounded-full flex items-center justify-center text-xs font-semibold shadow-sm"
+              style="background: var(--outin-soft-lavender); color: var(--outin-ink-black);"
+            >
+              OUT
+            </div>
+            <span class="font-heading font-semibold text-lg">
+              Outin
+            </span>
+          </a>
+
+          <!-- Location selector (hidden on very small screens) -->
+          <div class="hidden sm:flex items-center gap-2">
+            <span class="text-xs md:text-sm text-slate-500">Location</span>
+            <button
+              class="inline-flex items-center gap-1 rounded-full px-2.5 md:px-3 py-1 text-xs md:text-sm border border-[rgba(26,26,26,0.12)] bg-white hover:bg-[#F4F3FF] transition-colors"
+            >
+              <span>Lagos, Nigeria</span>
+              <span class="text-[10px] md:text-xs">▾</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center: search (desktop / tablet) -->
+        <div class="hidden md:flex flex-1 max-w-xl mx-4">
+          <div
+            class="flex items-center gap-2 rounded-full px-3 py-2 bg-white border border-[rgba(26,26,26,0.06)] shadow-[0_4px_12px_rgba(0,0,0,0.03)] w-full"
+          >
+            <span class="text-slate-400 text-sm">🔍</span>
+            <input
+              class="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
+              placeholder="Search places or events"
+            />
+          </div>
+        </div>
+
+        <!-- Right: desktop nav + auth (logged-out state) -->
+        <div class="hidden md:flex items-center gap-3">
+          <!-- Create Event tab -->
+          <a
+            href="create/index.html"
+            class="inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-xs font-medium border border-[rgba(26,26,26,0.16)] bg-white hover:bg-[#F4F3FF] transition-colors"
+          >
+            + Create event
+          </a>
+
+          <!-- Add Place tab -->
+          <a
+            href="locations/create.html"
+            class="inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-xs font-medium border border-[rgba(26,26,26,0.16)] bg-white hover:bg-[#F4F3FF] transition-colors"
+          >
+            📍 Add place
+          </a>
+
+          <a href="login.html" class="text-sm text-slate-600">
+            Log in
+          </a>
+
+          <a
+            href="signup.html"
+            class="inline-flex items-center justify-center rounded-full px-4 py-1.5 text-sm font-medium shadow-sm"
+            style="background: var(--outin-soft-lavender); color: var(--outin-ink-black);"
+          >
+            Sign up
+          </a>
+        </div>
+
+        <!-- Mobile: hamburger button -->
+        <button
+          id="mobileMenuToggle"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center rounded-full p-2 border border-[rgba(26,26,26,0.16)] bg-white hover:bg-[#F4F3FF] transition-colors"
+          aria-label="Toggle navigation"
+        >
+          <span class="block w-4 h-[1.5px] bg-slate-800 mb-1"></span>
+          <span class="block w-4 h-[1.5px] bg-slate-800 mb-1"></span>
+          <span class="block w-4 h-[1.5px] bg-slate-800"></span>
+        </button>
+      </div>
+
+      <!-- Mobile: search + nav panel -->
+      <div
+        id="mobileMenuPanel"
+        class="md:hidden mt-2 space-y-3 hidden"
+      >
+        <!-- Mobile search -->
+        <div
+          class="flex items-center gap-2 rounded-full px-3 py-2 bg-white border border-[rgba(26,26,26,0.06)] shadow-[0_4px_12px_rgba(0,0,0,0.03)]"
+        >
+          <span class="text-slate-400 text-sm">🔍</span>
+          <input
+            class="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
+            placeholder="Search places or events"
+          />
+        </div>
+
+        <!-- Mobile location -->
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs text-slate-500">Location</span>
+          <button
+            class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs border border-[rgba(26,26,26,0.12)] bg-white hover:bg-[#F4F3FF] transition-colors"
+          >
+            <span>Lagos, Nigeria</span>
+            <span class="text-[10px]">▾</span>
+          </button>
+        </div>
+
+        <!-- Mobile nav links -->
+        <nav class="space-y-2 text-sm">
+          <a
+            href="create/index.html"
+            class="flex items-center justify-between rounded-xl px-3 py-2 bg-white border border-[rgba(26,26,26,0.08)] hover:bg-[#F4F3FF] transition-colors"
+          >
+            <span>+ Create event</span>
+          </a>
+
+          <a
+            href="locations/create.html"
+            class="flex items-center justify-between rounded-xl px-3 py-2 bg-white border border-[rgba(26,26,26,0.08)] hover:bg-[#F4F3FF] transition-colors"
+          >
+            <span>📍 Add place</span>
+          </a>
+
+          <a
+            href="login.html"
+            class="block rounded-xl px-3 py-2 bg-white border border-[rgba(26,26,26,0.08)] hover:bg-[#F4F3FF] transition-colors text-slate-700"
+          >
+            Log in
+          </a>
+          <a
+            href="signup.html"
+            class="block text-center rounded-xl px-3 py-2 font-medium shadow-sm"
+            style="background: var(--outin-soft-lavender); color: var(--outin-ink-black);"
+          >
+            Sign up
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1">
+    <div class="max-w-6xl mx-auto px-4 py-7 md:py-9 space-y-8 md:space-y-10">
+
+      <!-- Flash messages (static demo) -->
+      <!-- Success example -->
+      <div class="bg-emerald-50/80 border border-emerald-100 text-emerald-700 text-xs rounded-xl px-3 py-2 flex items-center gap-2">
+        <span class="text-[10px]">✓</span>
+        <span>Welcome back to Outin.</span>
+      </div>
+      <!-- Error example (hidden by default, remove 'hidden' to show) -->
+      <div class="hidden bg-red-50/80 border border-red-100 text-red-700 text-xs rounded-xl px-3 py-2 flex items-center gap-2">
+        <span class="text-[10px]">!</span>
+        <span>Something went wrong. Please try again.</span>
+      </div>
+
+      <!-- HERO SECTION -->
+      <section class="grid gap-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.1fr)] items-stretch">
+        <!-- Left: title + mood chips -->
+        <div class="space-y-4 md:space-y-5">
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 border border-white/70 shadow-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-600">
+              Plan your next outing
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <h1 class="font-heading text-[1.8rem] md:text-[2.35rem] font-semibold leading-tight">
+              Where to eat, drink, and vibe — <span class="text-emerald-700">without overthinking it.</span>
+            </h1>
+            <p class="text-sm md:text-[0.9rem] text-slate-600 max-w-xl">
+              Discover restaurants, rooftops, concerts, brunches and low-key spots around you.
+              Filter by area, budget and mood, then save your favorites for later.
+            </p>
+          </div>
+
+          <!-- Mood chips -->
+          <div class="space-y-2">
+            <p class="text-[11px] font-medium text-slate-500 uppercase tracking-[0.16em]">
+              Tap a mood
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs md:text-sm">
+              <a href="index.html?type=Chill" class="px-3 py-1.5 rounded-full border border-[rgba(15,23,42,0.08)] bg-white/90 hover:bg-[#F4F3FF] hover:border-[rgba(15,23,42,0.18)] transition-all duration-150 flex items-center gap-1.5">
+                <span class="text-[11px]">●</span>
+                <span>Chill</span>
+              </a>
+              <a href="index.html?type=Romantic" class="px-3 py-1.5 rounded-full border border-[rgba(15,23,42,0.08)] bg-white/90 hover:bg-[#F4F3FF] hover:border-[rgba(15,23,42,0.18)] transition-all duration-150 flex items-center gap-1.5">
+                <span class="text-[11px]">●</span>
+                <span>Romantic</span>
+              </a>
+              <a href="index.html?type=Turn+up" class="px-3 py-1.5 rounded-full border border-[rgba(15,23,42,0.08)] bg-white/90 hover:bg-[#F4F3FF] hover:border-[rgba(15,23,42,0.18)] transition-all duration-150 flex items-center gap-1.5">
+                <span class="text-[11px]">●</span>
+                <span>Turn up</span>
+              </a>
+              <a href="index.html?type=Food" class="px-3 py-1.5 rounded-full border border-[rgba(15,23,42,0.08)] bg-white/90 hover:bg-[#F4F3FF] hover:border-[rgba(15,23,42,0.18)] transition-all duration-150 flex items-center gap-1.5">
+                <span class="text-[11px]">●</span>
+                <span>Food</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Live counts -->
+          <div class="flex flex-wrap gap-4 text-[11px] text-slate-500 pt-1">
+            <div class="flex items-center gap-2">
+              <span class="h-5 w-5 rounded-full bg-white shadow-sm flex items-center justify-center text-[11px]">📍</span>
+              <span>24 places in view</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="h-5 w-5 rounded-full bg-white shadow-sm flex items-center justify-center text-[11px]">🎟</span>
+              <span>8 events coming up</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: quick planner card -->
+        <div class="glass-card rounded-2xl p-4 md:p-5 border border-[rgba(15,23,42,0.06)] shadow-[0_18px_40px_rgba(15,23,42,0.10)] relative overflow-hidden">
+          <div class="pointer-events-none absolute -top-10 right-0 h-24 w-24 rounded-full bg-emerald-300/30 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-10 left-4 h-24 w-24 rounded-full bg-indigo-300/25 blur-3xl"></div>
+
+          <div class="relative space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-heading text-sm font-semibold">
+                Tonight’s vibe in under 30 seconds
+              </h2>
+              <span class="inline-flex items-center gap-1 rounded-full bg-black/80 text-white px-2 py-0.5 text-[10px]">
+                <span>✨</span><span>Smart pick</span>
+              </span>
+            </div>
+
+            <p class="text-[11px] text-slate-700">
+              Tell Outin your area, budget and mood — we’ll surface spots and events that match.
+            </p>
+
+            <form method="get" action="index.html" class="space-y-3 text-xs">
+              <input type="hidden" name="tab" value="all" />
+
+              <div class="grid gap-2.5">
+                <!-- City -->
+                <div>
+                  <label class="block text-[11px] text-slate-600 mb-1">
+                    City
+                  </label>
+                  <input
+                    type="text"
+                    name="city"
+                    value=""
+                    placeholder="e.g. Lagos, Abuja, Lekki, Gwagwalada ..."
+                    class="w-full border border-[rgba(15,23,42,0.12)] rounded-xl px-3 py-2 bg-white/90 text-[11px] outline-none focus:ring-2 focus:ring-emerald-400/70 focus:border-transparent"
+                  />
+                </div>
+
+                <!-- Mood -->
+                <div>
+                  <label class="block text-[11px] text-slate-600 mb-1">
+                    Mood
+                  </label>
+                  <div class="flex flex-wrap gap-1.5">
+                    <label class="cursor-pointer">
+                      <input
+                        type="radio"
+                        name="type"
+                        value="Chill"
+                        class="hidden peer"
+                      />
+                      <span
+                        class="px-3 py-1.5 rounded-full text-[11px] border border-[rgba(15,23,42,0.12)] bg-white/90 inline-flex items-center gap-1 peer-checked:border-transparent peer-checked:bg-[#E0E7FF] peer-checked:text-slate-900"
+                      >
+                        <span class="text-[10px]">●</span>Chill
+                      </span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input
+                        type="radio"
+                        name="type"
+                        value="Romantic"
+                        class="hidden peer"
+                      />
+                      <span
+                        class="px-3 py-1.5 rounded-full text-[11px] border border-[rgba(15,23,42,0.12)] bg-white/90 inline-flex items-center gap-1 peer-checked:border-transparent peer-checked:bg-[#E0E7FF] peer-checked:text-slate-900"
+                      >
+                        <span class="text-[10px]">●</span>Romantic
+                      </span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input
+                        type="radio"
+                        name="type"
+                        value="Turn up"
+                        class="hidden peer"
+                      />
+                      <span
+                        class="px-3 py-1.5 rounded-full text-[11px] border border-[rgba(15,23,42,0.12)] bg-white/90 inline-flex items-center gap-1 peer-checked:border-transparent peer-checked:bg-[#E0E7FF] peer-checked:text-slate-900"
+                      >
+                        <span class="text-[10px]">●</span>Turn up
+                      </span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input
+                        type="radio"
+                        name="type"
+                        value="Food"
+                        class="hidden peer"
+                      />
+                      <span
+                        class="px-3 py-1.5 rounded-full text-[11px] border border-[rgba(15,23,42,0.12)] bg-white/90 inline-flex items-center gap-1 peer-checked:border-transparent peer-checked:bg-[#E0E7FF] peer-checked:text-slate-900"
+                      >
+                        <span class="text-[10px]">●</span>Food
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Budget -->
+                <div>
+                  <label class="block text-[11px] text-slate-600 mb-1">
+                    Budget range
+                  </label>
+                  <select
+                    name="budget"
+                    class="w-full border border-[rgba(15,23,42,0.12)] rounded-xl px-3 py-2 bg-white/90 text-[11px] outline-none focus:ring-2 focus:ring-emerald-400/70 focus:border-transparent"
+                  >
+                    <option value="">Any budget</option>
+                    <option value="1">₦5,000 – ₦15,000</option>
+                    <option value="2">₦15,000 – ₦30,000</option>
+                    <option value="3">₦30,000 – ₦60,000</option>
+                    <option value="4">₦60,000+</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full mt-1 inline-flex items-center justify-center rounded-full text-[11px] md:text-xs font-medium py-2.5 shadow-sm bg-black text-white hover:bg-black/90 transition-colors"
+              >
+                Get suggestion
+              </button>
+
+              <p class="text-[10px] text-slate-500 pt-1.5">
+                Outin won’t auto-book anything. It just helps you shortlist where to go.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLASH CARDS: Top Events & Top Places -->
+      <section class="space-y-6">
+        <!-- Top Events -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <h2 class="font-heading text-sm font-semibold">This week’s events</h2>
+              <span class="text-[10px] text-slate-400">
+                Hand-picked from what’s happening soon
+              </span>
+            </div>
+            <a
+              href="index.html?tab=events"
+              class="text-[11px] text-slate-500 hover:text-slate-800 inline-flex items-center gap-1"
+            >
+              View all <span class="text-[10px]">→</span>
+            </a>
+          </div>
+
+          <div
+            class="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0 scroll-snap-x scrollbar-thin"
+          >
+            <!-- Event card 1 -->
+            <a
+              href="event.html"
+              class="scroll-snap-start flex-shrink-0 w-48 bg-white rounded-2xl border border-[rgba(15,23,42,0.05)]
+                     overflow-hidden shadow-[0_10px_26px_rgba(15,23,42,0.08)]
+                     hover:shadow-[0_16px_40px_rgba(15,23,42,0.16)] hover:-translate-y-0.5 transition-all duration-150"
+            >
+              <div class="h-28 bg-slate-200 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#C9C7F6] via-[#B8F2E6] to-[#FAFAFA]"></div>
+                <div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between text-[10px] text-white/90">
+                  <span class="inline-flex items-center gap-1 bg-black/40 rounded-full px-2 py-0.5">
+                    🎟 <span>Event</span>
+                  </span>
+                  <span class="bg-emerald-500/80 rounded-full px-2 py-0.5">
+                    From ₦10,000
+                  </span>
+                </div>
+              </div>
+              <div class="p-2.5 space-y-1.5">
+                <p class="text-[11px] text-slate-500">
+                  Sat · 8:00pm
+                </p>
+                <p class="text-sm font-semibold truncate font-heading">
+                  Rooftop Vibes Night
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">
+                  Lekki • Lagos
+                </p>
+              </div>
+            </a>
+
+            <!-- Event card 2 -->
+            <a
+              href="event.html"
+              class="scroll-snap-start flex-shrink-0 w-48 bg-white rounded-2xl border border-[rgba(15,23,42,0.05)]
+                     overflow-hidden shadow-[0_10px_26px_rgba(15,23,42,0.08)]
+                     hover:shadow-[0_16px_40px_rgba(15,23,42,0.16)] hover:-translate-y-0.5 transition-all duration-150"
+            >
+              <div class="h-28 bg-slate-200 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#C9C7F6] via-[#B8F2E6] to-[#FAFAFA]"></div>
+                <div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between text-[10px] text-white/90">
+                  <span class="inline-flex items-center gap-1 bg-black/40 rounded-full px-2 py-0.5">
+                    🎟 <span>Event</span>
+                  </span>
+                  <span class="bg-emerald-500/80 rounded-full px-2 py-0.5">
+                    From ₦5,000
+                  </span>
+                </div>
+              </div>
+              <div class="p-2.5 space-y-1.5">
+                <p class="text-[11px] text-slate-500">
+                  Fri · 7:30pm
+                </p>
+                <p class="text-sm font-semibold truncate font-heading">
+                  Live Jazz & Cocktails
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">
+                  VI • Lagos
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Top Places -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <h2 class="font-heading text-sm font-semibold">Popular places</h2>
+              <span class="text-[10px] text-slate-400">
+                Spots people keep coming back to
+              </span>
+            </div>
+            <a
+              href="index.html?tab=places"
+              class="text-[11px] text-slate-500 hover:text-slate-800 inline-flex items-center gap-1"
+            >
+              View all <span class="text-[10px]">→</span>
+            </a>
+          </div>
+
+          <div
+            class="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0 scroll-snap-x scrollbar-thin"
+          >
+            <!-- Place card 1 -->
+            <a
+              href="location.html"
+              class="scroll-snap-start flex-shrink-0 w-48 bg-white rounded-2xl border border-[rgba(15,23,42,0.05)]
+                     overflow-hidden shadow-[0_10px_26px_rgba(15,23,42,0.08)]
+                     hover:shadow-[0_16px_40px_rgba(15,23,42,0.16)] hover:-translate-y-0.5 transition-all duration-150"
+            >
+              <div class="h-28 bg-slate-200 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#C9C7F6] via-[#B8F2E6] to-[#FAFAFA]"></div>
+                <div class="absolute bottom-1.5 left-1.5">
+                  <span class="inline-flex items-center gap-1 rounded-full bg-black/55 text-[10px] text-white px-2 py-0.5">
+                    💸 ₦₦ budget
+                  </span>
+                </div>
+              </div>
+              <div class="p-2.5 space-y-1.5">
+                <p class="text-sm font-semibold truncate font-heading">
+                  Sunday Brunch Spot
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">
+                  Lekki • Lagos
+                </p>
+              </div>
+            </a>
+
+            <!-- Place card 2 -->
+            <a
+              href="location.html"
+              class="scroll-snap-start flex-shrink-0 w-48 bg-white rounded-2xl border border-[rgba(15,23,42,0.05)]
+                     overflow-hidden shadow-[0_10px_26px_rgba(15,23,42,0.08)]
+                     hover:shadow-[0_16px_40px_rgba(15,23,42,0.16)] hover:-translate-y-0.5 transition-all duration-150"
+            >
+              <div class="h-28 bg-slate-200 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#C9C7F6] via-[#B8F2E6] to-[#FAFAFA]"></div>
+                <div class="absolute bottom-1.5 left-1.5">
+                  <span class="inline-flex items-center gap-1 rounded-full bg-black/55 text-[10px] text-white px-2 py-0.5">
+                    💸 ₦ budget
+                  </span>
+                </div>
+              </div>
+              <div class="p-2.5 space-y-1.5">
+                <p class="text-sm font-semibold truncate font-heading">
+                  Hidden Garden Café
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">
+                  Yaba • Lagos
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILTERS + MAIN RESULTS -->
+      <section class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1.05fr)] gap-6 md:gap-7">
+        <!-- Left: filters + results -->
+        <div class="space-y-4">
+          <!-- Filter bar -->
+          <form
+            method="get"
+            action="index.html"
+            class="glass-card rounded-2xl p-3.5 md:p-4 border border-[rgba(15,23,42,0.06)] shadow-[0_10px_26px_rgba(15,23,42,0.08)]"
+          >
+            <!-- Tabs -->
+            <div class="flex items-center gap-4 border-b border-[rgba(15,23,42,0.06)] pb-2.5 mb-3 text-xs md:text-[13px]">
+              <button type="submit" name="tab" value="all" class="pb-1.5 relative font-semibold text-slate-900">
+                All
+                <span class="absolute left-0 right-0 -bottom-[3px] h-[2px] rounded-full bg-[#A5B4FC]"></span>
+              </button>
+              <button type="submit" name="tab" value="places" class="pb-1.5 relative text-slate-500 hover:text-slate-800">
+                Places
+              </button>
+              <button type="submit" name="tab" value="events" class="pb-1.5 relative text-slate-500 hover:text-slate-800">
+                Events
+              </button>
+            </div>
+
+            <!-- Filters row -->
+            <div class="flex flex-wrap gap-3 text-[11px] md:text-[12px]">
+              <!-- Area -->
+              <div class="flex items-center gap-2">
+                <span class="text-slate-500">Area</span>
+                <select
+                  name="area"
+                  class="border border-[rgba(15,23,42,0.12)] rounded-full px-3 py-1.5 bg-[#F9FAFB] text-[11px] outline-none"
+                >
+                  <option value="">Any</option>
+                  <option value="Lekki">Lekki</option>
+                  <option value="VI">VI</option>
+                  <option value="Victoria Island">Victoria Island</option>
+                  <option value="Yaba">Yaba</option>
+                </select>
+              </div>
+
+              <!-- Budget -->
+              <div class="flex items-center gap-2">
+                <span class="text-slate-500">Budget</span>
+                <div class="flex gap-1">
+                  <button type="submit" name="budget" value="1" class="px-2.5 py-1.5 rounded-full text-[11px] border border-[rgba(15,23,42,0.12)] bg-white hover:bg-[#EEF2FF] transition-colors">
+                    ₦5k–15k
+                  </button>
+                  <button type="submit" name="budget" value="2" class="px-2.5 py-1.5 rounded-full text-[11px] border border-[rgba(15,23,42,0.12)] bg-white hover:bg-[#EEF2FF] transition-colors">
+                    ₦15k–30k
+                  </button>
+                  <button type="submit" name="budget" value="3" class="px-2.5 py-1.5 rounded-full text-[11px] border border-[rgba(15,23,42,0.12)] bg-white hover:bg-[#EEF2FF] transition-colors">
+                    ₦30k–60k
+                  </button>
+                  <button type="submit" name="budget" value="4" class="px-2.5 py-1.5 rounded-full text-[11px] border border-[rgba(15,23,42,0.12)] bg-white hover:bg-[#EEF2FF] transition-colors">
+                    ₦60k+
+                  </button>
+                </div>
+              </div>
+
+              <!-- Type -->
+              <div class="flex items-center gap-2">
+                <span class="text-slate-500">Type</span>
+                <select
+                  name="type"
+                  class="border border-[rgba(15,23,42,0.12)] rounded-full px-3 py-1.5 bg-[#F9FAFB] text-[11px] outline-none"
+                >
+                  <option value="">Any</option>
+                  <option value="Food">Food</option>
+                  <option value="Drinks">Drinks</option>
+                  <option value="Outdoor">Outdoor</option>
+                  <option value="Romantic">Romantic</option>
+                  <option value="Chill">Chill</option>
+                  <option value="Turn up">Turn up</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <!-- Results grid -->
+          <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-3">
+            <!-- Location card -->
+            <div
+              class="block rounded-2xl bg-white border border-[rgba(15,23,42,0.06)] overflow-hidden shadow-[0_8px_22px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_34px_rgba(15,23,42,0.12)] transition-all duration-150 hover:-translate-y-0.5"
+            >
+              <a href="location.html" class="block">
+                <div class="h-40 bg-slate-200 relative overflow-hidden">
+                  <div class="absolute inset-0 bg-gradient-to-br from-[#C9C7F6] via-[#B8F2E6] to-[#FAFAFA]"></div>
+                  <div class="absolute top-2 left-2 text-[10px] inline-flex items-center gap-1 rounded-full bg-black/55 text-white px-2 py-0.5">
+                    📍 Place
+                  </div>
+                </div>
+                <div class="p-3 space-y-2">
+                  <div class="flex justify-between items-center gap-2">
+                    <h3 class="text-sm font-semibold truncate font-heading">
+                      Cozy Date Night Bistro
+                    </h3>
+                    <span
+                      class="text-[10px] px-2 py-0.5 rounded-full bg-[#EEF2FF] text-slate-800"
+                    >
+                      ₦₦
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-600">
+                    Lekki • Lagos
+                  </p>
+                </div>
+              </a>
+              <div class="px-3 pb-3 flex items-center justify-between text-[11px] text-slate-500">
+                <div class="flex flex-wrap gap-1">
+                  <span
+                    class="px-2 py-0.5 rounded-full text-[10px]"
+                    style="background: var(--outin-mint); color: #064E3B;"
+                  >
+                    Busy Area
+                  </span>
+                  <span
+                    class="px-2 py-0.5 rounded-full text-[10px]"
+                    style="background: rgba(201,199,246,0.35); color: var(--outin-ink-black);"
+                  >
+                    Romantic
+                  </span>
+                </div>
+                <a
+                  href="login.html"
+                  class="inline-flex items-center gap-1 text-[11px] font-medium underline decoration-dotted"
+                >
+                  <span>☆</span><span>Save</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Event card -->
+            <div
+              class="block rounded-2xl bg-white border border-[rgba(15,23,42,0.06)] overflow-hidden shadow-[0_8px_22px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_34px_rgba(15,23,42,0.12)] transition-all duration-150 hover:-translate-y-0.5"
+            >
+              <a href="event.html" class="block">
+                <div class="h-40 bg-slate-200 relative overflow-hidden">
+                  <div class="absolute inset-0 bg-gradient-to-br from-[#C9C7F6] via-[#B8F2E6] to-[#FAFAFA]"></div>
+                  <div class="absolute top-2 left-2 flex items-center gap-1 text-[10px] text-white/95">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5">
+                      🎟 Event
+                    </span>
+                  </div>
+                </div>
+                <div class="p-3 space-y-2">
+                  <div class="flex justify-between items-center gap-2">
+                    <h3 class="text-sm font-semibold truncate font-heading">
+                      Afrobeats Night Live
+                    </h3>
+                    <span
+                      class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100"
+                    >
+                      From ₦7,500
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-600">
+                    Sat · 9:00pm • VI • Lagos
+                  </p>
+                </div>
+              </a>
+              <div class="px-3 pb-3 flex items-center justify-between text-[11px] text-slate-500">
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded-full bg-[#EEFDF7] text-[#047857] text-[10px]">
+                    Public Place
+                  </span>
+                </div>
+                <a
+                  href="login.html"
+                  class="inline-flex items-center gap-1 text-[11px] font-medium underline decoration-dotted"
+                >
+                  <span>☆</span><span>Save</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- More demo cards could be duplicated here -->
+          </div>
+
+          <!-- Pagination controls (static demo) -->
+          <div class="md:col-span-2 flex items-center justify-between mt-4 text-[11px]">
+            <div class="text-slate-500">
+              Page 1 of 3
+            </div>
+            <div class="flex items-center gap-1">
+              <span
+                class="px-2 py-1 rounded-full border border-slate-200 text-slate-400 cursor-default"
+              >
+                Prev
+              </span>
+              <a
+                href="#"
+                class="px-2 py-1 rounded-full border bg-slate-900 text-white border-slate-900"
+              >
+                1
+              </a>
+              <a
+                href="#"
+                class="px-2 py-1 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50"
+              >
+                2
+              </a>
+              <a
+                href="#"
+                class="px-2 py-1 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50"
+              >
+                3
+              </a>
+              <a
+                href="#"
+                class="px-2 py-1 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50"
+              >
+                Next
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: "AI" recommendation explanation / extra card -->
+        <aside class="space-y-3 lg:space-y-4">
+          <div
+            class="glass-card rounded-2xl p-4 border border-[rgba(15,23,42,0.06)] shadow-[0_10px_26px_rgba(15,23,42,0.08)] sticky top-4"
+          >
+            <h2 class="font-heading text-sm font-semibold mb-1">
+              Smart picks, based on you
+            </h2>
+            <p class="text-xs text-slate-600 mb-3">
+              Outin looks at your filters, saved spots and typical areas to nudge
+              locations &amp; events that feel like your energy — from quiet rooftops
+              to full-on turn up.
+            </p>
+
+            <ul class="space-y-2 text-xs text-slate-600">
+              <li class="flex gap-2">
+                <span class="mt-[3px] text-[10px]">•</span>
+                <span>Filter by mood, budget, area and type in one place.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="mt-[3px] text-[10px]">•</span>
+                <span>Save spots you like and set reminders for key dates.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="mt-[3px] text-[10px]">•</span>
+                <span>See safety context like "Busy Area" and "Public Place".</span>
+              </li>
+            </ul>
+
+            <button
+              class="mt-4 w-full inline-flex items-center justify-center rounded-full text-xs font-medium py-2.5 border border-[rgba(15,23,42,0.16)] bg-[#F6F5FF] hover:bg-[#ECEBFF] transition-colors"
+              type="button"
+            >
+              Learn how recommendations work
+            </button>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[rgba(26,26,26,0.06)] bg-white/90 mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-500 flex flex-wrap justify-between gap-4">
+      <span>© 2025 Outin</span>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-slate-800">About</a>
+        <a href="#" class="hover:text-slate-800">Help</a>
+        <a href="#" class="hover:text-slate-800">Privacy</a>
+        <a href="#" class="hover:text-slate-800">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobileMenuToggle');
+      const panel  = document.getElementById('mobileMenuPanel');
+
+      if (!toggle || !panel) return;
+
+      toggle.addEventListener('click', function () {
+        panel.classList.toggle('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
